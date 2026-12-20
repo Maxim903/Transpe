@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpenText,
+  CalendarClock,
   AlertTriangle,
   ChevronDown,
   Cloud,
@@ -26,7 +27,7 @@ import EditorSelect from "./editor-select";
 import ReportDownloadButton from "./report-download-button";
 import type { Editor } from "../lib/editors";
 import type { ReportRow } from "../lib/reports";
-import { previousSemester, serviceLabel } from "../lib/services";
+import { firstDisplayedYear, periodYear, previousSemester, serviceLabel } from "../lib/services";
 import {
   Area,
   AreaChart,
@@ -329,6 +330,18 @@ export default function Dashboard({
               </p>
             </div>
           )}
+
+          {reports.length > 0 &&
+            reports.every((report) => periodYear(report.period) < firstDisplayedYear) && (
+              <div className="simulation-notice" role="note">
+                <CalendarClock size={17} aria-hidden="true" />
+                <p>
+                  <strong>Données {firstDisplayedYear} pas encore disponibles.</strong>{" "}
+                  En attendant, seule l’année la plus récente publiée est affichée (
+                  {Math.max(...reports.map((report) => periodYear(report.period)))}).
+                </p>
+              </div>
+            )}
 
           {reports.length > 0 ? (
             <>

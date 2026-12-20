@@ -18,3 +18,14 @@ export function previousSemester(period: string): string | null {
   const year = Number(match[1]);
   return match[2] === "2" ? `${year}-H1` : `${year - 1}-H2`;
 }
+
+/**
+ * Première année affichée. Les années antérieures sont masquées ; tant qu'un fichier
+ * ne contient aucune donnée à partir de cette année, seule son année la plus récente
+ * est affichée. Les CSV conservent l'historique complet.
+ */
+export const firstDisplayedYear = 2026;
+
+export function periodYear(period: string): number {
+  return Number(period.match(/\d{4}/)?.[0] ?? Number.NaN);
+}

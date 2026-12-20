@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { firstDisplayedYear, periodYear } from "./services";
 
 export type ReportRow = {
   country: string;
@@ -207,7 +208,16 @@ async function loadReportsFromFile(
     }
   }
 
-  return [...uniqueReports.values()];
+  return keepDisplayedYears([...uniqueReports.values()]);
+}
+
+/** Garde les années à partir de firstDisplayedYear, ou à défaut l'année la plus récente. */
+function keepDisplayedYears(reports: ReportRow[]): ReportRow[] {
+  const recent = reports.filter((report) => periodYear(report.period) >= firstDisplayedYear);
+  if (recent.length > 0) return recent;
+
+  const latestYear = Math.max(...reports.map((report) => periodYear(report.period)));
+  return reports.filter((report) => periodYear(report.period) === latestYear);
 }
 
 export function loadEditorReports(editorSlug: string): Promise<ReportRow[]> {
