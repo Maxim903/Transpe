@@ -1,6 +1,4 @@
 export const editors = [
-  { slug: "amazon", name: "Amazon", hasData: true, dataStatus: "simulation", cloudActStatus: "simulation" },
-  { slug: "apple", name: "Apple", hasData: true, dataStatus: "simulation", cloudActStatus: "simulation" },
   { slug: "google", name: "Google", hasData: true, dataStatus: "simulation", cloudActStatus: "simulation" },
   { slug: "meta", name: "Meta", hasData: true, dataStatus: "simulation", cloudActStatus: "simulation" },
   { slug: "microsoft", name: "Microsoft", hasData: true, dataStatus: "real", cloudActStatus: "simulation" },

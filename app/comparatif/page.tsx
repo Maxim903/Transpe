@@ -38,7 +38,7 @@ export default async function ComparativePage() {
           <h1>Des rapports, des périmètres différents.</h1>
           <p>
             Avant de comparer les volumes, regardons quelles données sont disponibles et ce
-            qu’elles permettent de comparer. Quatre jeux ci-dessous sont des simulations :
+            qu’elles permettent de comparer. Deux jeux ci-dessous sont des simulations :
             leurs valeurs sont fictives et ne décrivent pas le comportement réel des éditeurs.
           </p>
         </section>
@@ -116,7 +116,7 @@ export default async function ComparativePage() {
             </table>
           </div>
           <p className="comparison-note">
-            Les quatre CSV de simulation contiennent des chiffres fictifs destinés à tester
+            Les deux CSV de simulation contiennent des chiffres fictifs destinés à tester
             l’explorateur. Remplace leurs lignes par des données vérifiées avant toute analyse
             ou publication; les tirets indiquent une source non disponible.
           </p>

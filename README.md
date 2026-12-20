@@ -1,10 +1,10 @@
 # TranspaTech
 
-Tableau de bord Next.js pour explorer les rapports de transparence des GAFAM à l'aide de Recharts.
+Tableau de bord Next.js pour explorer les rapports de transparence de Google, Meta et Microsoft à l'aide de Recharts.
 
-Les pages Amazon, Apple, Google, Meta et Microsoft sont accessibles depuis le sélecteur de
+Les pages Google, Meta et Microsoft sont accessibles depuis le sélecteur de
 l’éditeur dans le fil d’Ariane. Les données Microsoft proviennent du fichier LERR existant ;
-les quatre autres éditeurs utilisent des fichiers de démonstration dont les valeurs sont
+les deux autres éditeurs utilisent des fichiers de démonstration dont les valeurs sont
 fictives et doivent être remplacées avant toute publication ou analyse réelle.
 La vue CLOUD Act, accessible depuis la barre latérale, utilise des CSV séparés par éditeur.
 Tous ses chiffres sont actuellement fictifs et doivent être remplacés par des sources vérifiées.
@@ -35,12 +35,8 @@ Ouvrez ensuite [http://localhost:3000](http://localhost:3000).
 Les tableaux de bord lisent les fichiers suivants côté serveur :
 
 - `demande d'accord acces au données/normalise/Microsoft_LERR_Master_All.csv` (source Microsoft existante)
-- `demande d'accord acces au données/normalise/Amazon_SIMULATION.csv`
-- `demande d'accord acces au données/normalise/Apple_SIMULATION.csv`
 - `demande d'accord acces au données/normalise/Google_SIMULATION.csv`
 - `demande d'accord acces au données/normalise/Meta_SIMULATION.csv`
-- `demande d'accord acces au données/normalise/Amazon_CLOUD_Act_SIMULATION.csv`
-- `demande d'accord acces au données/normalise/Apple_CLOUD_Act_SIMULATION.csv`
 - `demande d'accord acces au données/normalise/Google_CLOUD_Act_SIMULATION.csv`
 - `demande d'accord acces au données/normalise/Meta_CLOUD_Act_SIMULATION.csv`
 - `demande d'accord acces au données/normalise/Microsoft_CLOUD_Act_SIMULATION.csv`

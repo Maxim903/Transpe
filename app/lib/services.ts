@@ -2,7 +2,6 @@ const serviceLabels: Record<string, string> = {
   Civil: "Civiles",
   Content_Data: "Données de contenu",
   Criminal: "Pénales",
-  Device: "Appareils",
   Emergency: "Urgences",
   Subscriber_Information: "Informations d’abonné",
 };

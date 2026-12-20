@@ -138,16 +138,12 @@ export function normalizeService(value: string, editorSlug: string): string {
 }
 
 const reportFilesByEditor: Record<string, string> = {
-  amazon: "Amazon_SIMULATION.csv",
-  apple: "Apple_SIMULATION.csv",
   google: "Google_SIMULATION.csv",
   meta: "Meta_SIMULATION.csv",
   microsoft: "Microsoft_LERR_Master_All.csv",
 };
 
 const cloudActReportFilesByEditor: Record<string, string> = {
-  amazon: "Amazon_CLOUD_Act_SIMULATION.csv",
-  apple: "Apple_CLOUD_Act_SIMULATION.csv",
   google: "Google_CLOUD_Act_SIMULATION.csv",
   meta: "Meta_CLOUD_Act_SIMULATION.csv",
   microsoft: "Microsoft_CLOUD_Act_SIMULATION.csv",
