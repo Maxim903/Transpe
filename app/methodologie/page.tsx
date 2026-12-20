@@ -16,21 +16,21 @@ const steps = [
     icon: Filter,
     title: "Préparation des lignes",
     description:
-      "Les rapports sont structurés autour de la période, du pays, du type de demande et des indicateurs disponibles. Les lignes incomplètes ou les totaux déjà calculés sont écartés lorsqu’ils sont identifiables.",
+      "Les rapports sont structurés autour de la période, du pays, du type de demande et des indicateurs disponibles. Les lignes incomplètes, les totaux déjà calculés et les notes de bas de page sont écartés. Les noms de pays sont harmonisés (« UK » et « United Kingdom », fautes de frappe…) et les catégories renommées d’un rapport à l’autre sont regroupées : chez Microsoft, la série unique publiée avant 2017, Skype compris en 2013, est rattachée aux demandes pénales.",
   },
   {
     number: "03",
     icon: Layers3,
     title: "Déduplication",
     description:
-      "Les doublons sont repérés à partir des champs disponibles dans chaque source. Cette étape évite de compter plusieurs fois une même donnée publiée.",
+      "Les doublons sont repérés à partir des champs disponibles dans chaque source. Cette étape évite de compter plusieurs fois une même donnée publiée. Les semestres absents des sources ne sont pas reconstitués : aucune variation n’est calculée par rapport à une période manquante.",
   },
   {
     number: "04",
     icon: BarChart3,
     title: "Calcul et affichage",
     description:
-      "Les données préparées alimentent les indicateurs, l’évolution temporelle et les répartitions géographiques. Les visualisations respectent les catégories propres à chaque éditeur.",
+      "Les données préparées alimentent les indicateurs, l’évolution temporelle et les répartitions géographiques. Seules les années à partir de 2026 sont affichées ; tant qu’un éditeur n’a rien publié pour 2026, sa dernière année disponible est présentée à la place.",
   },
 ];
 

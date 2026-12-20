@@ -42,58 +42,6 @@ const analyses: Record<string, Analysis> = {
       },
     ],
   },
-  amazon: {
-    category: "ANALYSE MÉTHODOLOGIQUE",
-    title: "Comparer les rapports d’Amazon : commencer par le périmètre",
-    introduction:
-      "Avant de comparer des volumes, il faut savoir quels services, quelles catégories de demandes et quelles périodes un rapport couvre. Sans ce cadre commun, deux chiffres proches peuvent décrire des réalités différentes.",
-    sections: [
-      {
-        heading: "Définir ce qui est compté",
-        paragraphs: [
-          "Une analyse devra distinguer les demandes reçues, les comptes concernés et les réponses apportées lorsque ces indicateurs sont publiés. Ce sont des mesures différentes et leur disponibilité peut varier d’un rapport à l’autre.",
-        ],
-      },
-      {
-        heading: "Suivre les catégories dans le temps",
-        paragraphs: [
-          "Les catégories et les définitions doivent être vérifiées avant d’interpréter une hausse ou une baisse. Si le périmètre d’un indicateur change, la série peut ne plus être directement comparable.",
-        ],
-      },
-      {
-        heading: "État des données",
-        paragraphs: [
-          "Le tableau de bord indique si les valeurs affichées proviennent d’une source réelle ou d’un jeu de démonstration. Vérifiez ce statut et les fichiers sources avant d’interpréter les chiffres.",
-        ],
-      },
-    ],
-  },
-  apple: {
-    category: "ANALYSE MÉTHODOLOGIQUE",
-    title: "Rapports d’Apple : la granularité détermine les questions possibles",
-    introduction:
-      "Un rapport de transparence est utile autant par ses détails que par ses totaux. La façon dont les demandes sont regroupées détermine les comparaisons que l’on peut raisonnablement faire.",
-    sections: [
-      {
-        heading: "Examiner les unités et les catégories",
-        paragraphs: [
-          "Pour analyser les demandes, il faut repérer si les chiffres portent sur des requêtes, des comptes, des appareils ou une autre unité. Mélanger ces bases de comptage fausse les comparaisons.",
-        ],
-      },
-      {
-        heading: "Repérer les limites de publication",
-        paragraphs: [
-          "Les seuils, regroupements et périodes de publication influencent la précision de la lecture. Une catégorie absente ou agrégée ne signifie pas nécessairement qu’aucune demande n’a été reçue.",
-        ],
-      },
-      {
-        heading: "État des données",
-        paragraphs: [
-          "Le tableau de bord indique si les valeurs affichées proviennent d’une source réelle ou d’un jeu de démonstration. Vérifiez ce statut et les fichiers sources avant d’interpréter les chiffres.",
-        ],
-      },
-    ],
-  },
   google: {
     category: "ANALYSE MÉTHODOLOGIQUE",
     title: "Lire une évolution dans le temps sans confondre tendance et rupture",
