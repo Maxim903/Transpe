@@ -26,6 +26,7 @@ import EditorSelect from "./editor-select";
 import ReportDownloadButton from "./report-download-button";
 import type { Editor } from "../lib/editors";
 import type { ReportRow } from "../lib/reports";
+import { previousSemester, serviceLabel } from "../lib/services";
 import {
   Area,
   AreaChart,
@@ -156,7 +157,12 @@ export default function Dashboard({
   }, [metric, visiblePeriodReports]);
 
   const currentTotal = countryTotals.reduce((sum, entry) => sum + entry.value, 0);
-  const previousPeriod = periods[periods.indexOf(selectedPeriod) - 1];
+  // La variation n'est calculée que si le semestre précédent existe : en cas de rapport
+  // manquant (2019-S1, 2023-S1…), comparer à une période plus ancienne serait trompeur.
+  const expectedPreviousPeriod = previousSemester(selectedPeriod);
+  const previousPeriod = expectedPreviousPeriod
+    ? periods.includes(expectedPreviousPeriod) ? expectedPreviousPeriod : undefined
+    : periods[periods.indexOf(selectedPeriod) - 1];
   const previousTotal = serviceReports
     .filter(
       (report) =>
@@ -175,10 +181,11 @@ export default function Dashboard({
   const activeCountryCount = countryTotals.filter((entry) => entry.value > 0).length;
   const sourceCount = new Set(visiblePeriodReports.map((report) => report.sourceFile)).size;
   const topCountries = countryTotals.slice(0, 8);
-  const description =
-    country === "Tous les pays"
-      ? `Tous les pays · ${service}`
-      : `${country} · ${service}`;
+  const selectedServiceLabel = serviceLabel(service);
+  const serviceOptionLabels = Object.fromEntries(
+    services.map((option) => [option, serviceLabel(option)]),
+  );
+  const description = `${country} · ${selectedServiceLabel}`;
 
   return (
     <main className="app-shell">
@@ -295,7 +302,7 @@ export default function Dashboard({
                   report={{
                     editor: editor.name,
                     period: formatPeriod(selectedPeriod),
-                    requestType: service,
+                    requestType: selectedServiceLabel,
                     country,
                     metricLabel,
                     total: currentTotal,
@@ -339,6 +346,7 @@ export default function Dashboard({
                 setCountry("Tous les pays");
               }}
               options={services}
+              optionLabels={serviceOptionLabels}
             />
             <SelectField
               label="Indicateur"
@@ -361,6 +369,7 @@ export default function Dashboard({
                 value={selectedPeriod}
                 onChange={setPeriodChoice}
                 options={periods}
+                optionLabels={Object.fromEntries(periods.map((period) => [period, formatPeriod(period)]))}
               />
             </div>
           </section>
@@ -370,7 +379,7 @@ export default function Dashboard({
               <div className="metric-top"><span>{metricLabel} dans le rapport</span><span className="metric-icon purple"><FileText size={17} /></span></div>
               <div className="metric-value">{numberFormat.format(currentTotal)}</div>
               <div className="metric-foot">
-                <span className="metric-sub">{formatPeriod(selectedPeriod)} · {service}</span>
+                <span className="metric-sub">{formatPeriod(selectedPeriod)} · {selectedServiceLabel}</span>
                 {variation !== null && (
                   <span className={`change-pill ${variation >= 0 ? "positive" : "negative"}`}>
                     {variation >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
@@ -386,7 +395,7 @@ export default function Dashboard({
             </article>
             <article className="metric-card">
               <div className="metric-top"><span>Comptes spécifiés</span><span className="metric-icon blue"><Database size={17} /></span></div>
-              <div className="metric-value">{compactFormat.format(periodReports.reduce((sum, report) => sum + report.accounts, 0))}</div>
+              <div className="metric-value">{compactFormat.format(visiblePeriodReports.reduce((sum, report) => sum + report.accounts, 0))}</div>
               <div className="metric-foot"><span className="metric-sub">Comptes visés dans le rapport</span><span className="mini-label">COMPTES</span></div>
             </article>
             <article className="metric-card">

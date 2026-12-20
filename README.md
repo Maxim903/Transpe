@@ -56,3 +56,18 @@ du `dataStatus` des rapports habituels de l’éditeur.
 
 Les périodes semestrielles sont reconstituées à partir du nom de fichier source ; les lignes
 de total et les copies identiques d'une même donnée sont ignorées lors du calcul des graphiques.
+
+### Harmonisation des données
+
+`app/lib/reports.ts` harmonise les lignes au chargement :
+
+- les noms de pays sont unifiés (`UK` → `United Kingdom`, `Korea, Republic Of` → `South Korea`,
+  fautes de frappe, astérisques…) et les notes de bas de page importées comme pays sont ignorées ;
+- les onglets Microsoft renommés d'une année à l'autre (`MSFT`, `Skype`, `LERR`, `Sheet1`,
+  `TOTAL (2)`, `Total - Criminal`…) sont regroupés en trois catégories : `Criminal`, `Emergency`
+  et `Civil`. Avant 2017, Microsoft ne publiait qu'une série globale, rattachée à `Criminal` ;
+- les valeurs décimales parasites (Microsoft 2015-H2) sont arrondies.
+
+Pour un nouveau nom de pays ou d'onglet, complétez `countryAliases` ou
+`microsoftServiceAliases`. Les semestres 2019-H1, 2023-H1 et 2025-H1 sont absents du fichier
+Microsoft : les trois fichiers `2025-H2 (3)`, `(4)` et `(5)` contiennent les mêmes données.
